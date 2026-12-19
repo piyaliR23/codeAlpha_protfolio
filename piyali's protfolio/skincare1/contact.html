@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us - GlowSkin</title>
+
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo-container">
+            <span class="logo-text">GlowSkin 🦋</span>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTACT HERO -->
+
+    <section class="contact-hero">
+
+        <div class="hero-text">
+
+            <span class="small-title">WE'D LOVE TO HEAR FROM YOU ✨</span>
+
+            <h1>
+                Let's Talk About
+                <span>GlowSkin.</span>
+            </h1>
+
+            <p>
+                Have a question about our products, skincare routine,
+                or your order? Drop us a message and our GlowSkin
+                team will be happy to help you.
+            </p>
+
+            <div class="contact-highlights">
+
+                <div>
+                    <span>💗</span>
+                    <strong>Friendly Support</strong>
+                    <small>We're here for you</small>
+                </div>
+
+                <div>
+                    <span>✨</span>
+                    <strong>Quick Response</strong>
+                    <small>We'll get back to you</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+
+        <div class="contact-card">
+            <div class="card-heading">
+                <span>💌</span>
+                <div>
+                    <h2>Send a Message</h2>
+                    <p>Tell us what's on your mind.</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Enter your name">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Subject</label>
+                    <input
+                        type="text"
+                        placeholder="What would you like to ask?"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Your Message</label>
+                    <textarea
+                        rows="5"
+                        placeholder="Write your message here..."
+                    ></textarea>
+                </div>
+                <button type="submit">
+                    Send Message 💗
+                </button>
+            </form>
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <section class="info-section">
+
+        <div class="info-card">
+            <div class="icon">📧</div>
+            <h3>Email Us</h3>
+            <p>hello@glowskin.com</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">📱</div>
+            <h3>Call Us</h3>
+            <p>+91 98765 43210</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">📍</div>
+            <h3>Visit Us</h3>
+            <p>Kolkata, West Bengal</p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">💬</div>
+            <h3>Follow Us</h3>
+            <p>Instagram · Facebook</p>
+        </div>
+    </section>
+
+    <!-- BOTTOM MESSAGE -->
+
+    <section class="bottom-message">
+        <div>
+            <span>🌸</span>
+            <h2>Your skin deserves a little love.</h2>
+            <p>
+                Glow with confidence. Glow with GlowSkin.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+    <p>© 2026 GlowSkin. All Rights Reserved.</p>
+</footer>
+
+<script>
+  const contactForm = document.querySelector("form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const fields = this.querySelectorAll("input, textarea");
+      let allFilled = true;
+
+      fields.forEach(function (field) {
+        if (field.value.trim() === "") {
+          allFilled = false;
+        }
+      });
+
+      if (!allFilled) {
+        alert("Please fill in all fields before sending your message.");
+        return;
+      }
+
+      alert("Message Sent! Thank you for reaching out to GlowSkin ♡");
+      this.reset();
+    });
+  }
+</script>
+
+</body>
+</html>

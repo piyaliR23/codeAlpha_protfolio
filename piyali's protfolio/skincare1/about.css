@@ -1,0 +1,241 @@
+/* =========================
+   GlowSkin - About Page
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff9fa;
+    color: #333;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 70px;
+    background: #f9dfe6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Logo */
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 600;
+    color: #a84767;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav ul li {
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #4d3b40;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #d94f7b;
+}
+
+
+/* =========================
+   MAIN SECTION
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+
+    margin: 70px auto;
+}
+
+
+/* =========================
+   TWO COLUMN
+========================= */
+
+.two-column {
+    background: #ffffff;
+
+    border-radius: 25px;
+
+    padding: 45px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 60px;
+
+    box-shadow: 0 10px 35px rgba(180, 90, 115, 0.12);
+}
+
+
+/* =========================
+   TEXT SIDE
+========================= */
+
+.content-side {
+    flex: 1;
+}
+
+.content-side h1 {
+    color: #a84767;
+
+    font-size: 40px;
+
+    margin-bottom: 25px;
+
+    font-weight: 600;
+}
+
+.content-side h1::after {
+    content: "";
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background: #d87591;
+
+    margin-top: 12px;
+
+    border-radius: 10px;
+}
+
+
+.content-side p {
+    color: #666;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.content-side strong {
+    color: #b54f70;
+}
+
+
+/* =========================
+   IMAGE SIDE
+========================= */
+
+.image-side {
+    flex: 1;
+}
+
+.image-side img {
+    width: 100%;
+    max-width: 480px;
+
+    display: block;
+
+    margin-left: auto;
+
+    border-radius: 22px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+    transition: 0.4s;
+}
+
+.image-side img:hover {
+    transform: scale(1.03);
+}
+
+footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #f9dce7;
+    text-align: center;
+    padding: 18px 0;
+    color: #7d3b58;
+    font-weight: 600;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        height: auto;
+
+        padding: 18px 25px;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .two-column {
+        flex-direction: column;
+
+        padding: 30px 22px;
+
+        gap: 35px;
+    }
+
+    .content-side h1 {
+        font-size: 30px;
+    }
+
+    .content-side p {
+        font-size: 14px;
+    }
+
+    .image-side img {
+        max-width: 100%;
+    }
+}

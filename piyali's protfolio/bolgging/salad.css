@@ -1,0 +1,103 @@
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+            /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #ede4dc;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: -1px;
+            color: #bd5338; /* Warm Terracotta accent color */
+        }
+
+        .logo span {
+            color: #2c2623;
+            font-family: sans-serif;
+            font-weight: 300;
+        }
+
+        nav {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        nav a {
+            margin-left: 2rem;
+            color: #5c524d;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #bd5338;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #faf7f2;
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* Center container to keep text from spreading too wide */
+        .recipe-container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #ede4dc;
+        }
+
+        h1, h3 {
+            color: #bd5338; /* Warm food-blog orange */
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        /* Adds a neat little space under each ingredient */
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Adds space under each instruction step */
+        ol li {
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #bd5338;
+            text-decoration: none;
+            font-weight: bold;
+        }

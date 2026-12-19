@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Piyali Dey</title>
+  <style>
+    :root {
+      --bg-main: #0f0d13;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-sidebar: rgba(255, 255, 255, 0.05);
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --text-primary: #f7f4f9;
+      --text-secondary: #b8afc4;
+      --accent: #e06d9f;
+      --accent-soft: rgba(224, 109, 159, 0.15);
+      --accent-glow: rgba(224, 109, 159, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top left, rgba(224, 109, 159, 0.16), transparent 42%),
+        radial-gradient(circle at bottom right, rgba(139, 92, 246, 0.14), transparent 45%),
+        var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 36px 20px;
+      line-height: 1.6;
+    }
+
+    .resume-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      transition: 0.25s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text-primary);
+      border-color: var(--accent);
+    }
+
+    .save-pdf-btn {
+      background: linear-gradient(135deg, #e573a5, #c2467c);
+      color: #ffffff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .save-pdf-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .resume-sheet {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      background: rgba(22, 18, 29, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      padding: 34px 28px;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .avatar-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #e573a5, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(224, 109, 159, 0.25);
+    }
+
+    .name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .role {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ff9ec7;
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 109, 159, 0.3);
+    }
+
+    .bio {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .side-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .side-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .contact-item {
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      word-break: break-word;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* Right Main Content */
+    .main-content {
+      padding: 36px 38px;
+    }
+
+    .page-heading {
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .page-heading h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-heading p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .info-card:hover {
+      border-color: rgba(224, 109, 159, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: #ff9ec7;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .resume-sheet {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .main-content {
+        padding: 28px 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+        padding: 0;
+      }
+
+      .top-bar {
+        display: none;
+      }
+
+      .resume-sheet {
+        box-shadow: none;
+        border: 1px solid #dddddd;
+        background: #ffffff;
+        color: #111111;
+      }
+
+      .sidebar {
+        background: #f8f6fa;
+        color: #111111;
+      }
+
+      .info-card {
+        background: #ffffff;
+        border: 1px solid #e5e5e5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-wrapper">
+    <div class="top-bar">
+      <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+      <button type="button" class="save-pdf-btn" onclick="window.print()">Save PDF</button>
+    </div>
+
+    <div class="resume-sheet">
+      <aside class="sidebar">
+        <div class="avatar-badge">PD</div>
+        <h2 class="name">Piyali Dey</h2>
+        <span class="role">Frontend Developer</span>
+        <p class="bio">
+          Passionate frontend developer with experience in HTML, CSS, and JavaScript, focused on crafting clean, modern, and responsive web interfaces.
+        </p>
+
+        <div class="side-section">
+          <div class="side-title">Contact</div>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <span>piyalidey432156@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone</span>
+            <span>+91 8777094134</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Location</span>
+            <span>West Bengal, India</span>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <div class="side-title">Core Skills</div>
+          <div class="skill-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive UI</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="page-heading">
+          <h1>My Resume</h1>
+          <p>Academic background, technical skills, and web development focus</p>
+        </div>
+
+        <section class="section-block">
+          <h2 class="section-title">Education</h2>
+
+          <div class="info-card">
+            <div class="card-top">
+              <div class="card-title">Bachelor of Computer Applications (BCA)</div>
+              <span class="card-meta">Pursuing</span>
+            </div>
+            <div class="card-sub">Computer Applications, Management, Data Pre-processing & Mathematics</div>
+          </div>
+
+          <div class="info-card">
+            <div class="card-top">
+              <div class="card-title">Higher Secondary Education</div>
+              <span class="card-meta">76.6%</span>
+            </div>
+            <div class="card-sub">Shyamnagar Balika Vidyalaya</div>
+          </div>
+        </section>
+
+        <section class="section-block">
+  <h2 class="section-title">Projects & Highlights</h2>
+
+  <div class="info-card">
+    <div class="card-top">
+      <div class="card-title">Skincare E-Commerce Website</div>
+      <span class="card-meta">HTML • CSS • JS</span>
+    </div>
+    <div class="card-sub">
+      A responsive skincare e-commerce website built using HTML, CSS, and JavaScript with homepage, product section, cart/buy flow, and contact page.
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="card-top">
+      <div class="card-title">The Savory Crumb</div>
+      <span class="card-meta">HTML • CSS</span>
+    </div>
+    <div class="card-sub">
+      A food blog featuring everyday recipes, cooking tips, and culinary inspiration with a clean UI.
+    </div>
+  </div>
+</section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

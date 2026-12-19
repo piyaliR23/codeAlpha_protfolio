@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - GlowSkin</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GlowSkin 🦋</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+
+<section class="cart-page">
+
+    <div class="cart-title">
+        <span>🛍️</span>
+        <h1>My Glow Cart</h1>
+        <p>Your little collection of skincare love.</p>
+    </div>
+
+
+    <div class="cart-layout">
+
+        <!-- PRODUCTS -->
+
+        <div class="cart-products">
+
+            <div class="cart-item">
+
+                <img src="glow serum.jpeg">
+
+                <div class="item-info">
+                    <h2>Glow Serum</h2>
+                    <p>Radiant skin with every drop ✨</p>
+
+                    <div class="quantity">
+                        <button>−</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+                </div>
+
+                <div class="item-price">
+                    <del>₹999</del>
+                    <strong>₹799</strong>
+                    <button class="remove">Remove</button>
+                </div>
+
+            </div>
+
+
+            <div class="cart-item">
+
+                <img src="soft cream.jpeg">
+
+                <div class="item-info">
+                    <h2>Soft Cream</h2>
+                    <p>Hydrate and soothe your skin 🌸</p>
+
+                    <div class="quantity">
+                        <button>−</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+                </div>
+
+                <div class="item-price">
+                    <del>₹899</del>
+                    <strong>₹699</strong>
+                    <button class="remove">Remove</button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span>₹1498</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Delivery</span>
+                <span class="free">FREE</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Discount</span>
+                <span>−₹100</span>
+            </div>
+
+            <hr>
+
+            <div class="total">
+                <span>Total</span>
+                <strong>₹1398</strong>
+            </div>
+
+            <a href="checkout.html"><button class="checkout-btn">
+                Proceed to Checkout →</button>
+            </a>
+            <a href="products.html" class="continue">
+                ← Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 GlowSkin · Made with 💗 for glowing skin.</p>
+</footer>
+
+<script>
+  document.getElementById("checkoutBtn").addEventListener("click", function () {
+    const address = prompt("Enter your shipping address:");
+    if (address && address.trim() !== "") {
+      alert("Order Placed! Delivering to: " + address);
+    } else {
+      alert("Shipping address is required to place order.");
+    }
+  });
+</script>
+
+</body>
+</html>

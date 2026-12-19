@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Savory Crumb | Food Blog & Recipes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">The Savory Crumb<span></span></a>
+            <nav>
+                <a href="#" class="active">Home</a>
+                <a href="recipes.html">Recipes</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="featured-recipe">
+            <div class="featured-img"></div>
+            <div class="featured-content">
+                <span class="tag">Featured Recipe</span>
+                <h1>Citrus Salmon Salad with Fresh Avocado & Honey Herbs</h1>
+                <div class="meta-info">May 22, 2026 • 25 Mins Prep • 4 Comments</div>
+                <p>This vibrant, refreshing summer dish pairs perfectly seared Atlantic salmon with crisp seasonal greens, buttery sliced avocado, and a zesty home-whipped orange vinaigrette.</p>
+                <a href="salad.html" class="btn">View Full Recipe</a>
+            </div>
+        </section>
+
+        <h2 class="section-title">Latest Creations</h2>
+
+        <main class="recipe-grid">
+            
+            <article class="recipe-card">
+                <div class="card-img card-img-1"></div>
+                <div class="card-content">
+                    <span class="tag">Dinner</span>
+                    <div class="meta-info">May 19, 2026</div>
+                    <a href="#"><h3>Artisan Brick-Oven Style Neapolitan Pizza</h3></a>
+                    <p>No fancy equipment required. Learn how to achieve the perfect bubbly, charred sourdough crust using just your standard kitchen oven and a cast iron pan.</p>
+                </div>
+            </article>
+
+            <article class="recipe-card">
+                <div class="card-img card-img-2"></div>
+                <div class="card-content">
+                    <span class="tag">Breakfast</span>
+                    <div class="meta-info">May 15, 2026</div>
+                    <a href="#"><h3>Gourmet Brioche French Toast with Berries</h3></a>
+                    <p>Thick-cut golden brioche slices soaked in vanilla bean custard, pan-fried to crispy perfection, and drizzled with pure Quebec maple syrup.</p>
+                </div>
+            </article>
+
+            <article class="recipe-card">
+                <div class="card-img card-img-3"></div>
+                <div class="card-content">
+                    <span class="tag">Lunch</span>
+                    <div class="meta-info">May 10, 2026</div>
+                    <a href="#"><h3>The Ultimate Green Goddess Crunch Sandwich</h3></a>
+                    <p>Stacked high with crisp cucumber, ripe sprouts, smashed herbed chickpeas, and our signature signature creamy avocado green goddess spread.</p>
+                </div>
+            </article>
+
+        </main>
+    </div>
+
+<!-- BLOG INTERACTION SECTION -->
+<section class="blog-actions">
+
+    <!-- Like Button -->
+    <div class="like-section">
+        <button id="likeBtn">❤️ Like</button>
+        <span id="likeCount">0 Likes</span>
+    </div>
+
+    <!-- Share Buttons -->
+    <div class="share-section">
+        <h3>Share This Recipe</h3>
+
+        <a href="" target="_blank">
+            Facebook
+        </a>
+
+        <a href="" target="_blank">
+            Telegram
+        </a>
+
+        <a href="" target="_blank">
+            WhatsApps
+        </a>
+    </div>
+
+    <!-- Comment Section -->
+    <div class="comment-section">
+        <h3>Leave a Comment</h3>
+
+        <input type="text" id="username" placeholder="Your Name">
+
+        <textarea id="commentInput" placeholder="Write your comment..."></textarea>
+
+        <button onclick="addComment()">Post Comment</button>
+
+        <div id="commentsContainer"></div>
+    </div>
+
+    <!-- Subscribe -->
+    <div class="subscribe-section">
+        <h3>Subscribe for New Recipes 🍰</h3>
+
+        <input type="email" placeholder="Enter your email">
+
+        <button>Subscribe</button>
+    </div>
+
+</section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>About The Savory Crumb</h3>
+                <p>Hi, I'm a passionate home cook documenting my favorite recipes, kitchen experiments, and food photography tips. Welcome to my cozy culinary corner!</p>
+            </div>
+            <div class="newsletter">
+                <h4>Join the Kitchen Newsletter</h4>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 The Savory Crumb. All rights reserved.
+        </div>
+    </footer>
+
+<script>
+
+    // LIKE BUTTON
+    let likes = 0;
+
+    document.getElementById("likeBtn").addEventListener("click", function () {
+        likes++;
+        document.getElementById("likeCount").innerText = likes + " Likes";
+    });
+
+    // COMMENT SECTION
+    function addComment() {
+
+        const username = document.getElementById("username").value;
+        const comment = document.getElementById("commentInput").value;
+
+        if(username === "" || comment === ""){
+            alert("Please write name and comment");
+            return;
+        }
+
+        const commentBox = document.createElement("div");
+        commentBox.classList.add("comment");
+
+        commentBox.innerHTML = `
+            <h4>${username}</h4>
+            <p>${comment}</p>
+        `;
+
+        document.getElementById("commentsContainer").appendChild(commentBox);
+
+        document.getElementById("username").value = "";
+        document.getElementById("commentInput").value = "";
+    }
+
+</script>
+
+</body>
+</html>

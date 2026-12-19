@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - GlowSkin</title>
+
+    <link rel="stylesheet" href="buy.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        GlowSkin 🦋
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+</header>
+
+
+<section class="checkout">
+
+    <div class="checkout-heading">
+
+        <span>✨</span>
+
+        <h1>Complete Your Order</h1>
+
+        <p>One little step closer to your glow.</p>
+
+    </div>
+
+
+    <div class="checkout-layout">
+
+
+        <!-- CUSTOMER DETAILS -->
+
+        <div class="details-card">
+
+            <h2>Delivery Details</h2>
+
+            <p class="sub">
+                Where should we send your GlowSkin products?
+            </p>
+
+
+            <form id="buyForm">
+
+                <div class="row">
+
+                    <div>
+                        <label>Full Name</label>
+                        <input
+                            type="text"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input
+                            type="tel"
+                            placeholder="+91"
+                        >
+                    </div>
+
+                </div>
+
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                >
+
+
+                <label>Complete Address</label>
+
+                <textarea
+                    rows="4"
+                    placeholder="House no., Street, Area..."
+                ></textarea>
+
+
+                <div class="row">
+
+                    <div>
+                        <label>City</label>
+
+                        <input
+                            type="text"
+                            placeholder="Kolkata"
+                        >
+                    </div>
+
+                    <div>
+                        <label>PIN Code</label>
+
+                        <input
+                            type="text"
+                            placeholder="700000"
+                        >
+                    </div>
+
+                </div>
+
+
+                <h2 class="payment-title">
+                    Payment Method
+                </h2>
+
+
+                <div class="payment-options">
+
+                    <label>
+                        <input type="radio" name="payment">
+                        <span>💵</span>
+                        Cash on Delivery
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment">
+                        <span>💳</span>
+                        Card / UPI
+                    </label>
+
+                </div>
+
+
+                <button type="submit" class="place-order-btn">
+                    Place My Order 💗
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="order-card">
+
+            <div class="order-top">
+                <span>🛍️</span>
+                <h2>Your Order</h2>
+            </div>
+
+
+            <div class="product">
+
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80">
+
+                <div>
+                    <h3>Glow Serum</h3>
+                    <p>Quantity: 1</p>
+                    <strong>₹799</strong>
+                </div>
+
+            </div>
+
+
+            <div class="order-line">
+                <span>Subtotal</span>
+                <span>₹799</span>
+            </div>
+
+            <div class="order-line">
+                <span>Delivery</span>
+                <span class="green">FREE</span>
+            </div>
+
+
+            <hr>
+
+
+            <div class="order-total">
+
+                <span>Total</span>
+
+                <strong>₹799</strong>
+
+            </div>
+
+
+            <div class="secure">
+
+                🔒 <span>
+                    Your information is safe and secure.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 GlowSkin · Glow with confidence. 🌸
+    </p>
+
+</footer>
+
+<script>
+  document.getElementById("buyForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const inputs = this.querySelectorAll('input[type="text"], input[type="tel"], textarea');
+    let allFilled = true;
+
+    inputs.forEach(function (field) {
+      if (field.value.trim() === "") {
+        allFilled = false;
+      }
+    });
+
+    const paymentSelected = this.querySelector('input[type="radio"]:checked');
+
+    if (!allFilled) {
+      alert("Please fill in your name, phone number, address, city, and PIN code.");
+      return;
+    }
+
+    if (!paymentSelected) {
+      alert("Please select a payment method.");
+      return;
+    }
+
+    alert("Order Placed Successfully! Thank you for shopping with GlowSkin.");
+  });
+</script>
+
+</body>
+</html>
